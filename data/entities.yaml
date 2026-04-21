@@ -1,0 +1,61 @@
+---
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-system
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: pocs
+spec:
+  owner: guests
+---
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-component
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: github-actions-sandbox
+  annotations:
+    backstage.io/source-location: url:https://github.com/alex-carvalho/github-actions-sandbox
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: pocs
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: nim-trie
+  annotations:
+    backstage.io/source-location: url:https://github.com/alex-carvalho/sandbox/tree/master/samples/nim/trie
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: pocs
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: spring-webflux-todo
+  annotations:
+    backstage.io/source-location: url:https://github.com/alex-carvalho/sandbox/tree/master/samples/java/spring-webflux-todo
+    backstage.io/techdocs-ref: url:https://github.com/alex-carvalho/sandbox/tree/master/samples/java/spring-webflux-todo/README.md
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: pocs
+  providesApis: [spring-webflux-todo-open-api]
+---
+
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-api
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: spring-webflux-todo-open-api
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: guests
+  system: pocs
+  definition:
+    $text: https://raw.githubusercontent.com/alex-carvalho/sandbox/refs/heads/master/samples/java/spring-webflux-todo/openapi.json
